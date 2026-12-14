@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MP Sequencer — Creativity in Every Sequence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 glass-nav px-6 py-3.5">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-2.5 cursor-pointer group" onclick="switchView('home')">
+                <div class="w-10 h-10 bg-rose-600 group-hover:bg-rose-700 rounded-xl flex items-center justify-center shadow-md shadow-rose-600/20 transition">
+                    <span class="text-white font-display font-extrabold text-lg tracking-tighter">MP</span>
+                </div>
+                <div class="hidden sm:block leading-none">
+                    <span class="font-extrabold text-sm tracking-tight text-neutral-900 block">MP SEQUENCER</span>
+                    <span class="text-[10px] font-semibold text-neutral-500 tracking-wider uppercase">Audio &amp; Multitrack</span>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="flex items-center gap-1 sm:gap-2 bg-[#f4e3e2]/90 p-1 rounded-full border border-[#dec8c7]">
+                <button onclick="switchView('home')" id="nav-home" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-neutral-900 text-white transition">Beranda</button>
+                <button onclick="switchView('products')" id="nav-products" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-neutral-700 hover:text-neutral-900 transition">Produk</button>
+                <button onclick="switchView('about')" id="nav-about" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-neutral-700 hover:text-neutral-900 transition">Tentang</button>
+            </nav>
+
+            <!-- Cart Button -->
+            <div class="flex items-center gap-3">
+                <button onclick="toggleCart()" class="relative p-2.5 rounded-xl bg-[#f4e3e2] hover:bg-[#ead5d4] border border-[#dec8c7] transition shadow-sm" aria-label="Keranjang Belanja">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-neutral-900"></i>
+                    <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-rose-600 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-extrabold hidden shadow">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main id="main-content" class="flex-1">
+
+        <!-- ================= HOME VIEW ================= -->
+        <div id="view-home" class="space-y-24 pb-24">
+            <!-- Hero Section -->
+            <section class="hero-grid-bg relative px-6 pt-14 pb-16 border-b border-[#dec8c7]/60">
+                <div class="max-w-6xl mx-auto">
+                    <div class="flex items-center justify-between mb-10">
+                        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-neutral-600 bg-[#f4e3e2] px-3.5 py-1.5 rounded-full border border-[#dec8c7]">
+                            <span class="w-2 h-2 rounded-full bg-rose-600 animate-pulse"></span>
+                            Creativity in Every Sequence.
+                        </span>
+                        <span class="hidden md:inline-block text-xs font-semibold text-neutral-500">WAV &bull; MP3 &bull; CLICK &amp; CUE READY</span>
+                    </div>
+
+                    <div class="text-center space-y-6 max-w-4xl mx-auto py-4">
+                        <h1 class="font-display text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight text-neutral-900 leading-[0.95]">
+                            MP<br>SEQUENCER
+                        </h1>
+                        <p class="text-neutral-600 text-sm md:text-base max-w-xl mx-auto leading-relaxed font-medium">
+                            MP Sequencer menghadirkan kumpulan sequencer dari berbagai lagu yang dibuat dengan kreativitas dan ketelitian untuk membuat setiap lagu terasa lebih hidup.
+                        </p>
+                        <div class="pt-3 flex flex-wrap items-center justify-center gap-3">
+                            <button onclick="switchView('products')" class="inline-flex items-center gap-3 bg-neutral-900 hover:bg-rose-600 text-white px-8 py-4 rounded-2xl font-bold text-sm transition shadow-lg shadow-neutral-900/15">
+                                Jelajahi Produk <span>&rarr;</span>
+                            </button>
+                            <button onclick="switchView('about')" class="inline-flex items-center gap-2 bg-[#ead5d4] hover:bg-[#dfc6c5] text-neutral-900 px-6 py-4 rounded-2xl font-bold text-sm border border-[#c8aeac] transition">
+                                Tentang Studio
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Marquee Strip -->
+            <section class="marquee-wrapper -mt-24">
+                <div class="marquee-track font-display text-3xl md:text-5xl font-extrabold tracking-wider uppercase">
+                    <span>INSPIRE</span>
+                    <span class="text-rose-500">&#10022;</span>
+                    <span class="outline-word">ARRANGE</span>
+                    <span class="text-rose-500">&#10022;</span>
+                    <span>PERFORM</span>
+                    <span class="text-rose-500">&#10022;</span>
+                    <span>INSPIRE</span>
+                    <span class="text-rose-500">&#10022;</span>
+                    <span class="outline-word">ARRANGE</span>
+                    <span class="text-rose-500">&#10022;</span>
+                    <span>PERFORM</span>
+                    <span class="text-rose-500">&#10022;</span>
+                </div>
+            </section>
+
+            <!-- Recommendations Grid -->
+            <section class="max-w-7xl mx-auto px-6 space-y-12">
+                <div class="flex justify-between items-end border-b border-[#dec8c7] pb-4">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-rose-600 block mb-1">Curated Tracks</span>
+                        <h2 class="font-extrabold text-xl md:text-2xl text-neutral-900">Our Recommendations.</h2>
+                    </div>
+                    <button onclick="switchView('products')" class="text-xs md:text-sm font-bold text-neutral-800 hover:text-rose-600 transition flex items-center gap-1.5 bg-[#f4e3e2] px-4 py-2 rounded-full border border-[#dec8c7]">
+                        View All <span>&rarr;</span>
+                    </button>
+                </div>
+
+                <!-- Row 1: SEKULER -->
+                <div class="flex flex-col md:flex-row gap-6 items-stretch">
+                    <div class="flex items-center justify-center md:w-14 shrink-0 bg-[#f4e3e2] rounded-2xl py-3 md:py-0 border border-[#dec8c7]">
+                        <h3 class="vertical-label font-display text-xl md:text-2xl text-neutral-900">SEKULER</h3>
+                    </div>
+                    <div id="grid-sekuler" class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+                </div>
+
+                <!-- Row 2: ROHANI -->
+                <div class="flex flex-col md:flex-row gap-6 items-stretch pt-2">
+                    <div class="flex items-center justify-center md:w-14 shrink-0 bg-[#f4e3e2] rounded-2xl py-3 md:py-0 border border-[#dec8c7]">
+                        <h3 class="vertical-label font-display text-xl md:text-2xl text-neutral-900">ROHANI</h3>
+                    </div>
+                    <div id="grid-rohani" class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+                </div>
+            </section>
+
+            <!-- About Section Anchor -->
+            <div id="about-section" class="space-y-24 pt-12 border-t border-[#dec8c7]">
+                <!-- Behind The Music -->
+                <section class="max-w-7xl mx-auto px-6 space-y-6">
+                    <span class="inline-block text-xs uppercase tracking-widest text-rose-600 font-bold">About MP Sequencer</span>
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div class="img-frame h-80 md:h-[420px] rounded-3xl shadow-xl border border-[#c8aeac]">
+                            <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=80" alt="Music Production Studio DAW" onerror="this.src='https://placehold.co/800x600/cbb5b3/181414?text=Studio+DAW'">
+                            <div class="absolute bottom-4 left-4 z-10 bg-neutral-900/80 backdrop-blur-md text-white px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-rose-500"></span> 24-Bit Studio Arrangement
+                            </div>
+                        </div>
+                        <div class="space-y-5">
+                            <h2 class="font-display text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.05]">BEHIND THE<br>MUSIC.</h2>
+                            <p class="text-neutral-600 text-sm md:text-base leading-relaxed">
+                                MP Sequencer menghadirkan kumpulan sequencer dari berbagai lagu yang dibuat dengan kreativitas dan ketelitian dan semangat untuk membuat setiap lagu terasa lebih hidup.
+                            </p>
+                            <div class="grid grid-cols-3 gap-3 pt-2">
+                                <div class="bg-[#f4e3e2] p-3.5 rounded-2xl border border-[#dec8c7]">
+                                    <span class="font-display font-extrabold text-xl text-neutral-900 block">100%</span>
+                                    <span class="text-[11px] font-semibold text-neutral-600">Synced Click</span>
+                                </div>
+                                <div class="bg-[#f4e3e2] p-3.5 rounded-2xl border border-[#dec8c7]">
+                                    <span class="font-display font-extrabold text-xl text-neutral-900 block">WAV</span>
+                                    <span class="text-[11px] font-semibold text-neutral-600">&amp; MP3 Stems</span>
+                                </div>
+                                <div class="bg-[#f4e3e2] p-3.5 rounded-2xl border border-[#dec8c7]">
+                                    <span class="font-display font-extrabold text-xl text-neutral-900 block">LIVE</span>
+                                    <span class="text-[11px] font-semibold text-neutral-600">Stage Ready</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- More Than Just A Sequencer -->
+                <section class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-5 md:text-right order-2 md:order-1">
+                        <h2 class="font-display text-3xl md:text-5xl font-extrabold tracking-tight leading-[1.05]">MORE THAN JUST A<br>SEQUENCER.</h2>
+                        <p class="text-neutral-600 text-sm md:text-base leading-relaxed">
+                            MP Sequencer menghadirkan kumpulan sequencer dari berbagai lagu yang dibuat dengan kreativitas dan ketelitian dan semangat untuk membuat setiap lagu terasa lebih hidup.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 order-1 md:order-2">
+                        <div class="img-frame h-64 md:h-80 rounded-3xl shadow-lg border border-[#c8aeac]">
+                            <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=700&q=80" alt="Synthesizer & Keyboard" onerror="this.src='https://placehold.co/600x600/cbb5b3/181414?text=Synthesizer'">
+                        </div>
+                        <div class="img-frame h-64 md:h-80 rounded-3xl shadow-lg border border-[#c8aeac] mt-6">
+                            <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=700&q=80" alt="Live Stage Performance" onerror="this.src='https://placehold.co/600x600/cbb5b3/181414?text=Live+Stage'">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tools We Use -->
+                <section class="max-w-7xl mx-auto px-6 space-y-6">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-display text-2xl md:text-3xl font-extrabold tracking-tight">TOOLS WE USE</h2>
+                        <span class="text-xs font-bold text-neutral-500">Production Stack</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4">
+                        <div class="bg-[#ead5d4] p-5 rounded-2xl space-y-3 border border-[#c8aeac] hover:-translate-y-1 transition shadow-sm">
+                            <div class="w-11 h-11 rounded-xl bg-orange-500/15 text-orange-700 flex items-center justify-center">
+                                <i data-lucide="sliders" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-neutral-500 block">DAW</span>
+                                <span class="font-extrabold text-base block text-neutral-900">FL Studio</span>
+                            </div>
+                            <p class="text-xs text-neutral-600 leading-relaxed">Main DAW for production and arrangement</p>
+                        </div>
+
+                        <div class="bg-[#ead5d4] p-5 rounded-2xl space-y-3 border border-[#c8aeac] hover:-translate-y-1 transition shadow-sm">
+                            <div class="w-11 h-11 rounded-xl bg-rose-500/15 text-rose-700 flex items-center justify-center">
+                                <i data-lucide="radio" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-neutral-500 block">DAW (Other)</span>
+                                <span class="font-extrabold text-base block text-neutral-900">Bandlab</span>
+                            </div>
+                            <p class="text-xs text-neutral-600 leading-relaxed">DAW for production and live Performance</p>
+                        </div>
+
+                        <div class="bg-[#ead5d4] p-5 rounded-2xl space-y-3 border border-[#c8aeac] hover:-translate-y-1 transition shadow-sm">
+                            <div class="w-11 h-11 rounded-xl bg-neutral-900/10 text-neutral-900 flex items-center justify-center">
+                                <i data-lucide="piano" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-neutral-500 block">Instrument</span>
+                                <span class="font-extrabold text-sm block text-neutral-900">Drum, Bass, Keyboard, Guitar, Strings</span>
+                            </div>
+                            <p class="text-xs text-neutral-600 leading-relaxed">Real and Virtual instruments for richer sound</p>
+                        </div>
+
+                        <div class="bg-[#ead5d4] p-5 rounded-2xl space-y-3 border border-[#c8aeac] hover:-translate-y-1 transition shadow-sm">
+                            <div class="w-11 h-11 rounded-xl bg-neutral-900/10 text-neutral-900 flex items-center justify-center">
+                                <i data-lucide="cpu" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-neutral-500 block">Plugins</span>
+                                <span class="font-extrabold text-base block text-neutral-900">Sytrus, VST</span>
+                            </div>
+                            <p class="text-xs text-neutral-600 leading-relaxed">For more character and detail</p>
+                        </div>
+
+                        <div class="bg-[#ead5d4] p-5 rounded-2xl space-y-3 border border-[#c8aeac] hover:-translate-y-1 transition shadow-sm">
+                            <div class="w-11 h-11 rounded-xl bg-neutral-900/10 text-neutral-900 flex items-center justify-center">
+                                <i data-lucide="audio-waveform" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-neutral-500 block">File Format</span>
+                                <span class="font-extrabold text-base block text-neutral-900">Wav, MP3</span>
+                            </div>
+                            <p class="text-xs text-neutral-600 leading-relaxed">Flexible for every need</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- ================= PRODUCTS VIEW ================= -->
+        <div id="view-products" class="hidden max-w-7xl mx-auto px-6 py-12 space-y-8">
+            <div class="space-y-4">
+                <span class="text-xs uppercase tracking-widest text-rose-600 font-bold">Explore Our Collection</span>
+                <h1 class="font-display text-4xl md:text-6xl font-extrabold tracking-tight">FIND YOUR SEQUENCE</h1>
+
+                <div class="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between pt-4 pb-6 border-b border-[#dec8c7]">
+                    <div class="relative flex-1 max-w-md">
+                        <i data-lucide="search" class="absolute left-4 top-3.5 w-4 h-4 text-neutral-500"></i>
+                        <input type="text" id="search-input" placeholder="Cari judul lagu atau artis..." oninput="renderProducts()" class="w-full bg-[#f4e3e2] border border-[#c8aeac] rounded-full pl-11 pr-4 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-neutral-900">
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-neutral-600 mr-1">Sort By :</span>
+                        <button onclick="setSort('lowest')" id="sort-lowest" class="filter-pill active">Lowest Price</button>
+                        <button onclick="setSort('highest')" id="sort-highest" class="filter-pill">Highest Price</button>
+                        <button onclick="toggleFilterCategory('Sekuler')" id="filter-sekuler" class="filter-pill">Sekuler</button>
+                        <button onclick="toggleFilterCategory('Rohani')" id="filter-rohani" class="filter-pill">Rohani</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+                <p id="item-count" class="text-xs text-neutral-600 font-extrabold uppercase tracking-wider"></p>
+                <span class="text-xs text-neutral-500">Klik lagu untuk mendengar preview</span>
+            </div>
+            <div id="product-list" class="space-y-3"></div>
+        </div>
+
+        <!-- ================= DETAIL PRODUCT VIEW ================= -->
+        <div id="view-detail" class="hidden max-w-7xl mx-auto px-6 py-10 space-y-12">
+            <button onclick="switchView('products')" class="inline-flex items-center gap-2 text-xs font-bold text-neutral-700 hover:text-neutral-900 bg-[#f4e3e2] px-4 py-2 rounded-full border border-[#dec8c7] transition">
+                &larr; Kembali ke Katalog
+            </button>
+
+            <div class="grid md:grid-cols-2 gap-12 items-start">
+                <div class="img-frame h-80 sm:h-[420px] rounded-3xl shadow-xl border border-[#c8aeac]">
+                    <img id="detail-cover" src="" alt="Song Cover Art" onerror="this.src='https://placehold.co/800x800/cbb5b3/181414?text=MP+Sequencer'">
+                    <div class="absolute top-4 left-4 z-10">
+                        <span id="detail-badge" class="inline-block px-3.5 py-1 rounded-full bg-neutral-900/85 text-white text-[11px] font-bold uppercase tracking-wider backdrop-blur-md">Sekuler</span>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <h1 id="detail-title" class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">Judul Lagu</h1>
+                        <p id="detail-artist-type" class="text-neutral-600 text-sm md:text-base font-semibold mt-2">Artist &bull; Tipe</p>
+                    </div>
+
+                    <div class="flex items-baseline gap-3">
+                        <span id="detail-price" class="font-display text-3xl md:text-4xl font-extrabold text-neutral-900">Rp 0</span>
+                        <span class="text-xs font-bold text-neutral-500">/ Full Pack (Single + MultiTrack)</span>
+                    </div>
+
+                    <div class="flex gap-3 pt-2">
+                        <button onclick="buyCurrentProduct()" class="flex-1 bg-neutral-900 hover:bg-rose-600 text-white py-4 rounded-2xl font-extrabold text-sm shadow-lg transition">
+                            Beli Sekarang
+                        </button>
+                        <button onclick="addToCartCurrentProduct()" class="bg-[#a68d8b] hover:bg-[#8f7674] text-neutral-950 px-6 py-4 rounded-2xl shadow transition flex items-center justify-center" aria-label="Tambah ke Keranjang">
+                            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Interactive Audio Preview Bar -->
+                    <div id="audio-player-box" class="bg-[#f4e3e2] p-4 rounded-2xl border border-[#c8aeac] flex items-center justify-between gap-4 shadow-sm">
+                        <div class="flex items-center gap-3.5">
+                            <button onclick="togglePlayPreview()" id="play-btn" class="bg-rose-600 hover:bg-rose-700 text-white w-12 h-12 rounded-full shadow-md flex items-center justify-center transition shrink-0">
+                                <i data-lucide="play" class="w-5 h-5"></i>
+                            </button>
+                            <div>
+                                <span class="text-xs font-extrabold block text-neutral-900">Audio Sequence Preview</span>
+                                <span id="audio-status" class="text-[11px] text-neutral-600 font-medium">Klik play untuk mendengarkan demo synth</span>
+                            </div>
+                        </div>
+                        <div class="flex items-end gap-1 h-8 pr-2">
+                            <div class="eq-bar"></div>
+                            <div class="eq-bar"></div>
+                            <div class="eq-bar"></div>
+                            <div class="eq-bar"></div>
+                            <div class="eq-bar"></div>
+                            <div class="eq-bar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview & Track Breakdown -->
+            <div class="grid md:grid-cols-2 gap-10 pt-4">
+                <div class="space-y-4">
+                    <h2 class="font-display text-2xl md:text-3xl font-extrabold tracking-tight">PREVIEW :</h2>
+                    <div class="img-frame h-72 rounded-3xl shadow-lg border border-[#c8aeac] p-4 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&fit=crop&w=900&q=80" alt="Multitrack DAW Preview" class="absolute inset-0 w-full h-full object-cover" onerror="this.src='https://placehold.co/800x500/cbb5b3/181414?text=Multitrack+Preview'">
+                        <div class="relative z-10 space-y-2 my-auto">
+                            <div class="daw-track-row">
+                                <span class="text-[11px] font-bold text-white">1. Click &amp; Cue</span>
+                                <div class="daw-clip bg-rose-500/80 w-full"></div>
+                            </div>
+                            <div class="daw-track-row">
+                                <span class="text-[11px] font-bold text-white">2. Pad &amp; Strings</span>
+                                <div class="daw-clip bg-amber-400/80 w-5/6 ml-auto"></div>
+                            </div>
+                            <div class="daw-track-row">
+                                <span class="text-[11px] font-bold text-white">3. Beats &amp; Bass</span>
+                                <div class="daw-clip bg-emerald-400/80 w-11/12"></div>
+                            </div>
+                            <div class="daw-track-row">
+                                <span class="text-[11px] font-bold text-white">4. Piano &amp; Riser</span>
+                                <div class="daw-clip bg-sky-400/80 w-4/5 mx-auto"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-8 bg-[#f4e3e2] p-8 rounded-3xl border border-[#c8aeac] flex flex-col justify-center shadow-sm">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <span class="font-extrabold text-sm text-neutral-900 block">Single Track :</span>
+                            <span class="text-[11px] text-neutral-500">Siap pakai langsung</span>
+                        </div>
+                        <ol class="list-decimal list-inside text-sm space-y-1.5 text-neutral-800 font-bold">
+                            <li>Click</li>
+                            <li>Cue</li>
+                            <li>Mixdown</li>
+                        </ol>
+                    </div>
+
+                    <div class="border-t border-[#dec8c7] pt-6 grid grid-cols-2 gap-4">
+                        <div>
+                            <span class="font-extrabold text-sm text-neutral-900 block">MultiTrack :</span>
+                            <span class="text-[11px] text-neutral-500">Stems terpisah per instrumen</span>
+                        </div>
+                        <ol class="list-decimal list-inside text-sm space-y-1.5 text-neutral-800 font-bold">
+                            <li>Pad</li>
+                            <li>Beats</li>
+                            <li>Organ</li>
+                            <li>Piano</li>
+                            <li>Riser</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Cart Drawer -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden flex justify-end">
+        <div class="bg-[#fcf2f1] w-full max-w-md h-full shadow-2xl p-6 flex flex-col justify-between border-l border-[#dec8c7]">
+            <div class="space-y-6">
+                <div class="flex items-center justify-between border-b border-[#dec8c7] pb-4">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-5 h-5 text-rose-600"></i>
+                        <h2 class="font-display font-extrabold text-lg">Keranjang Belanja</h2>
+                    </div>
+                    <button onclick="toggleCart()" class="p-2 rounded-full hover:bg-[#f4e3e2] transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+                </div>
+                <div id="cart-items" class="space-y-3 max-h-[62vh] overflow-y-auto pr-1"></div>
+            </div>
+
+            <div class="space-y-4 border-t border-[#dec8c7] pt-4">
+                <div class="flex justify-between font-extrabold text-base">
+                    <span>Total Pembayaran:</span>
+                    <span id="cart-total" class="text-rose-600">Rp 0</span>
+                </div>
+                <button onclick="checkout()" class="w-full bg-neutral-900 hover:bg-rose-600 text-white py-4 rounded-2xl font-bold text-sm shadow-lg transition">
+                    Checkout Sekarang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 space-y-2 pointer-events-none"></div>
+
+    <!-- Footer -->
+    <footer class="bg-[#e7d1d0] border-t border-[#c8aeac] mt-16 py-12 px-6 rounded-t-[2rem]">
+        <div class="max-w-7xl mx-auto space-y-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-sm">
+                <div class="space-y-4">
+                    <div class="w-11 h-11 bg-rose-600 rounded-xl flex items-center justify-center shadow-md shadow-rose-600/20">
+                        <span class="text-white font-display font-extrabold text-xl tracking-tighter">MP</span>
+                    </div>
+                    <p class="text-xs font-semibold text-neutral-700">Creativity in every sequence</p>
+                    <div class="flex gap-3 text-neutral-800">
+                        <a href="#twitter" onclick="event.preventDefault()" class="p-2 rounded-full bg-[#f4e3e2] hover:bg-rose-600 hover:text-white transition"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+                        <a href="#facebook" onclick="event.preventDefault()" class="p-2 rounded-full bg-[#f4e3e2] hover:bg-rose-600 hover:text-white transition"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                        <a href="#instagram" onclick="event.preventDefault()" class="p-2 rounded-full bg-[#f4e3e2] hover:bg-rose-600 hover:text-white transition"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                        <a href="#youtube" onclick="event.preventDefault()" class="p-2 rounded-full bg-[#f4e3e2] hover:bg-rose-600 hover:text-white transition"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <h3 class="font-extrabold text-xs uppercase tracking-wider text-neutral-900">Explore</h3>
+                    <ul class="space-y-2 text-xs font-semibold text-neutral-700">
+                        <li><button onclick="switchView('home')" class="hover:text-rose-600 transition">Beranda</button></li>
+                        <li><button onclick="switchView('products')" class="hover:text-rose-600 transition">Produk</button></li>
+                        <li><button onclick="switchView('about')" class="hover:text-rose-600 transition">Tentang</button></li>
+                        <li><button onclick="switchView('about')" class="hover:text-rose-600 transition">Kontak Kami</button></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-3">
+                    <h3 class="font-extrabold text-xs uppercase tracking-wider text-neutral-900">Get In Touch</h3>
+                    <p class="text-xs font-semibold text-neutral-700 flex items-center gap-2.5">
+                        <i data-lucide="mail" class="w-4 h-4 text-rose-600"></i> MP.Sequencer@Gmail.com
+                    </p>
+                    <p class="text-xs font-semibold text-neutral-700 flex items-center gap-2.5">
+                        <i data-lucide="phone" class="w-4 h-4 text-rose-600"></i> 1234-5678-2121
+                    </p>
+                </div>
+            </div>
+
+            <div class="border-t border-[#c8aeac] pt-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs font-semibold text-neutral-600">
+                <span>&copy;2026 MP Sequencer</span>
+                <span>Made With Creativity</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
