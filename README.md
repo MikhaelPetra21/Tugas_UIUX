@@ -1,4 +1,3 @@
 # Tugas_UIUX
 PJBL 
-Mikhael Petra Anwar Benedict
-Absen : 21
+Mikhael Petra Anwar Benedict / 21
